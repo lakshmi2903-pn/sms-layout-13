@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="admin.css" />
+
+    <link href="https://fonts.googleapis.com" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <b class="logo-txt">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+
+      <nav>
+        <a href="admin.html">Dasboard</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="student.html">Students</a>
+        <a href="attendance.html">Attendence</a>
+        <a href="ex-res.html">Exam & Result</a>
+        <a href="fees.html">Fees</a>
+        <a href="setting.html">Settings</a>
+      </nav>
+      <a href="login.html">
+        <button class="login-btn">Login</button>
+      </a>
+    </header>
+    <div class="intro-page">
+      <div class="wel-txt">
+        <div class="wel-txt-group">
+          <b class="b1">Dashboard</b>
+          <p class="wel-p">
+            Welcome back, Sarah! Here's a quick overview of your school's
+            activities.
+          </p>
+        </div>
+
+        <button class="logout-btn" onclick="window.location.href = 'home.html'">
+          <i class="fa fa-sign-out"></i> Logout
+        </button>
+      </div>
+    </div>
+    <div class="box-details1">
+      <div class="boxs1">
+        <p class="box-name">Total Students</p>
+        <b class="num">450</b>
+      </div>
+      <div class="boxs1">
+        <p class="box-name">Total Teachers</p>
+        <b class="num">30</b>
+      </div>
+      <div class="boxs1">
+        <p class="box-name">Classes</p>
+        <b class="num">15</b>
+      </div>
+      <div class="boxs1">
+        <p class="box-name">Attendance %</p>
+        <b class="num">92%</b>
+      </div>
+    </div>
+    <div class="dashboard">
+      <section>
+        <h2>Quick Actions</h2>
+        <div class="button-group">
+          <button class="btn btn-primary">Add Student</button>
+          <button class="btn">Mark Attendance</button>
+          <button class="btn">View Reports</button>
+          <button class="btn">Add Teacher</button>
+          <button class="btn">Create Class</button>
+          <button class="btn">Generate Report</button>
+        </div>
+      </section>
+
+      <section class="recent-activities">
+        <h2>Recent Activities</h2>
+        <div class="activity-item">
+          <div class="icon">🎓</div>
+          <div>
+            <strong>New student enrolled</strong>
+            <p>Sophia Clark enrolled in Class 10A</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="icon">👥</div>
+          <div>
+            <strong>Teacher added</strong>
+            <p>Mr. David Miller joined the faculty</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="icon">🏫</div>
+          <div>
+            <strong>Class created</strong>
+            <p>Class 10B created</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="navs">
+        <p>About us</p>
+        <p>Contact us</p>
+        <p>Privacy Policy</p>
+        <p>Terms Of services</p>
+      </div>
+      <div class="social-icons">
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+      <div class="copy">
+        <p class="copy-tct">&copy;2024 EduLink. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // 1. Get the current page filename (e.g., 'home.html')
+        const currentPath = window.location.pathname.split("/").pop();
+
+        // 2. Select all links inside your <nav>
+        const navLinks = document.querySelectorAll("nav a");
+
+        navLinks.forEach((link) => {
+          // 3. Remove 'active' from all first (clean start)
+          link.classList.remove("active");
+
+          // 4. Compare link's href with current path
+          const linkPath = link.getAttribute("href");
+
+          if (
+            linkPath === currentPath ||
+            (currentPath === "" && linkPath === "home.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

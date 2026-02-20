@@ -1,0 +1,22 @@
+/* Main Content */
+.container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 20px;
+  line-height: 1.6;
+}
+
+.about-section h1 {
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.about-section h2 {
+  margin: 40px 0 15px 0;
+  font-size: 22px;
+}
+
+.about-section p {
+  color: #333;
+  margin-bottom: 20px;
+}

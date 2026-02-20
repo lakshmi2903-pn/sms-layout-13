@@ -1,0 +1,137 @@
+.wel-txt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+}
+
+.wel-txt-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.b1 {
+  font-size: 24px;
+  font-family: sans-serif;
+  margin-bottom: 5px;
+}
+
+.wel-p {
+  color: #003366;
+  margin: 0;
+}
+
+.logout-btn {
+  background: linear-gradient(to bottom, #0056b3, #003366);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+}
+.box-details1 {
+  display: flex;
+  flex-wrap: wrap; /* Allows boxes to wrap to the next line */
+  justify-content: center; /* Centers the boxes horizontally */
+  max-width: 800px; /* Limits width to keep the 2x2 shape */
+  margin: 40px auto; /* Centers the entire block on the page */
+  gap: 20px; /* Space between the boxes */
+}
+
+.boxs1 {
+  background-color: #d4dfeb;
+  /* Use ~45% width to ensure exactly 2 boxes per row */
+  width: 25%;
+  min-height: 120px;
+  padding: 20px; /* Space inside the box for text */
+  box-sizing: border-box; /* Ensures padding doesn't break the width */
+  border-radius: 25px; /* Smooth rounded corners like the image */
+
+  /* Gradient Border logic */
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(#d4dfeb, #d4dfeb),
+    linear-gradient(to right, #0000ff, #000000);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  /* Text Alignment */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.box-name {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  color: #333;
+}
+
+.num {
+  font-size: 24px;
+  margin-top: 5px;
+  color: #000;
+}
+
+/* Responsive: Stack them in 1 column on small phones */
+@media (max-width: 500px) {
+  .boxs1 {
+    width: 90%;
+  }
+}
+/* Quick Actions Styling */
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+  background: #004a99;
+  color: white;
+  border: none;
+}
+
+/* Activities Timeline Styling */
+.activity-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.activity-item p {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.icon {
+  font-size: 1.2rem;
+  margin-top: 2px;
+}
+
+/* Optional: Timeline Connector Line */
+.activity-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 30px;
+  bottom: -20px;
+  width: 1px;
+  background: #eee;
+}

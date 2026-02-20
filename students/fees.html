@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="teach.css" />
+    <link rel="stylesheet" href="admin.css" />
+
+    <link href="https://fonts.googleapis.com" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        color: #1a1a1a;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .table-card {
+        background: #f8faff; /* Light blue tint from image */
+        border: 1.5px solid #dce4f0;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 10%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th {
+        padding: 15px 20px;
+        font-size: 0.85rem;
+        color: #5a7b9e;
+        border-bottom: 1.5px solid #dce4f0;
+        text-transform: capitalize;
+      }
+
+      td {
+        padding: 25px 20px;
+        border-bottom: 1px solid #f0f4f8;
+        font-size: 0.95rem;
+        color: #8fa6c1; /* Soft blue-gray text for values */
+      }
+
+      tr td:first-child {
+        color: #333; /* Darker color for the Class name */
+        font-weight: 500;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <b class="logo-txt">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+
+      <nav>
+        <a href="admin.html">Dasboard</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="student.html">Students</a>
+        <a href="attendance.html">Attendence</a>
+        <a href="ex-res.html">Exam & Result</a>
+        <a href="fees.html">Fees</a>
+        <a href="setting.html">Settings</a>
+      </nav>
+      <a href="login.html">
+        <button class="login-btn">Login</button>
+      </a>
+    </header>
+    <div class="fees-container">
+      <h1>Fees Management</h1>
+      <h3>Fee Structure</h3>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Total Fees</th>
+              <th>Paid</th>
+              <th>Pending</th>
+            </tr>
+          </thead>
+          <tbody id="feesTableBody">
+            <!-- Data will be rendered here by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <div class="navs">
+        <p>About us</p>
+        <p>Contact us</p>
+        <p>Privacy Policy</p>
+        <p>Terms Of services</p>
+      </div>
+      <div class="social-icons">
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+      <div class="copy">
+        <p class="copy-tct">&copy;2024 EduLink. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Navigation Logic ---
+        const currentPath = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach((link) => {
+          const linkPath = link.getAttribute("href");
+          if (
+            linkPath === currentPath ||
+            (currentPath === "" && linkPath === "admin.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+      });
+      const feeData = [
+        { class: "Class 10", total: "$5000", paid: "$4500", pending: "$500" },
+        { class: "Class 11", total: "$6000", paid: "$5500", pending: "$500" },
+        { class: "Class 12", total: "$7000", paid: "$6500", pending: "$500" },
+      ];
+
+      function renderFees() {
+        const tableBody = document.getElementById("feesTableBody");
+        tableBody.innerHTML = feeData
+          .map(
+            (item) => `
+        <tr>
+            <td>${item.class}</td>
+            <td>${item.total}</td>
+            <td>${item.paid}</td>
+            <td>${item.pending}</td>
+        </tr>
+    `,
+          )
+          .join("");
+      }
+
+      // Initial Load
+      document.addEventListener("DOMContentLoaded", renderFees);
+    </script>
+  </body>
+</html>

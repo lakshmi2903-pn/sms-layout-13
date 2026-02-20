@@ -1,0 +1,69 @@
+/* Container for the whole login section */
+.login-page {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  display: block;
+}
+
+.title01,
+.logo1 {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logini-form {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fcfcfc;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* Role dropdown - Takes roughly 55% width */
+.login-select {
+  flex: 1.2;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fcfcfc;
+  font-size: 16px;
+  color: #666;
+  cursor: pointer;
+}
+
+/* Login Button - Takes roughly 40% width */
+.login-btn {
+  padding: 15px;
+  background-color: #071c3a; /* Exact blue from image */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #0044a8;
+}
+
+/* Responsive fix: Stack Role and Button on mobile */
+@media (max-width: 600px) {
+  .login-select,
+  .login-btn {
+    flex: 100%;
+  }
+}

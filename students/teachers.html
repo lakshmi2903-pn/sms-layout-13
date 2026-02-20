@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="teach.css" />
+    <link rel="stylesheet" href="admin.css" />
+
+    <link href="https://fonts.googleapis.com" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <b class="logo-txt">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+
+      <nav>
+        <a href="admin.html">Dasboard</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="student.html">Students</a>
+        <a href="attendance.html">Attendence</a>
+        <a href="ex-res.html">Exam & Result</a>
+        <a href="fees.html">Fees</a>
+        <a href="setting.html">Settings</a>
+      </nav>
+      <a href="login.html">
+        <button class="login-btn">Login</button>
+      </a>
+    </header>
+    <div class="container">
+      <div class="headers">
+        <h1>Teacher Management</h1>
+        <button class="add-btn" onclick="openAddModal()">Add Teacher</button>
+        <div id="teacherModal" class="modal">
+          <div class="modal-content">
+            <h2 id="modalTitle">Add Teacher</h2>
+            <input type="text" id="teacherName" placeholder="Teacher Name" />
+            <input type="text" id="teacherSubject" placeholder="Subject" />
+            <input type="text" id="teacherGrade" placeholder="Class Assigned" />
+            <div class="modal-actions">
+              <button onclick="closeModal()">Cancel</button>
+              <button id="saveBtn" class="btn-primary">Save Teacher</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Teacher name</th>
+              <th>Subject</th>
+              <th>Class Assigned</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTableBody">
+            <!-- row will addded -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer>
+      <div class="navs">
+        <p>About us</p>
+        <p>Contact us</p>
+        <p>Privacy Policy</p>
+        <p>Terms Of services</p>
+      </div>
+      <div class="social-icons">
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+      <div class="copy">
+        <p class="copy-tct">&copy;2024 EduLink. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Navigation Logic ---
+        const currentPath = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach((link) => {
+          const linkPath = link.getAttribute("href");
+          if (
+            linkPath === currentPath ||
+            (currentPath === "" && linkPath === "admin.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+
+        // --- Teacher Management Logic ---
+        let teachers = [
+          {
+            name: "Ms. Emily Carter",
+            subject: "Mathematics",
+            grade: "Grade 10",
+          },
+          { name: "Mr. David Lee", subject: "Science", grade: "Grade 11" },
+          { name: "Dr. Sarah Jones", subject: "English", grade: "Grade 12" },
+          { name: "Prof. Michael Brown", subject: "History", grade: "Grade 9" },
+          { name: "Mrs. Olivia Green", subject: "Physics", grade: "Grade 11" },
+        ];
+
+        let editIndex = null; // Tracks if we are editing or adding
+        const tableBody = document.getElementById("teacherTableBody");
+        const modal = document.getElementById("teacherModal");
+
+        // Render Table
+        function renderTable() {
+          tableBody.innerHTML = teachers
+            .map(
+              (t, index) => `
+            <tr>
+                <td>${t.name}</td>
+                <td class="subject-text">${t.subject}</td>
+                <td class="subject-text">${t.grade}</td>
+                <td><a class="edit-link" onclick="openEditModal(${index})">Edit</a></td>
+            </tr>
+        `,
+            )
+            .join("");
+        }
+
+        // Open Modal for New Teacher
+        window.openAddModal = function () {
+          editIndex = null;
+          document.getElementById("modalTitle").innerText = "Add Teacher";
+          clearInputs();
+          modal.style.display = "flex";
+        };
+
+        // Open Modal for Editing Existing
+        window.openEditModal = function (index) {
+          editIndex = index;
+          const teacher = teachers[index];
+          document.getElementById("modalTitle").innerText = "Edit Teacher";
+          document.getElementById("teacherName").value = teacher.name;
+          document.getElementById("teacherSubject").value = teacher.subject;
+          document.getElementById("teacherGrade").value = teacher.grade;
+          modal.style.display = "flex";
+        };
+
+        // Close Modal
+        window.closeModal = function () {
+          modal.style.display = "none";
+        };
+
+        // Save Logic (Add or Update)
+        document.getElementById("saveBtn").onclick = () => {
+          const name = document.getElementById("teacherName").value;
+          const subject = document.getElementById("teacherSubject").value;
+          const grade = document.getElementById("teacherGrade").value;
+
+          if (!name || !subject || !grade)
+            return alert("Please fill all fields");
+
+          const teacherData = { name, subject, grade };
+
+          if (editIndex !== null) {
+            teachers[editIndex] = teacherData; // Update
+          } else {
+            teachers.push(teacherData); // Add new
+          }
+
+          closeModal();
+          renderTable();
+        };
+
+        function clearInputs() {
+          document.getElementById("teacherName").value = "";
+          document.getElementById("teacherSubject").value = "";
+          document.getElementById("teacherGrade").value = "";
+        }
+
+        renderTable(); // Initial load
+      });
+    </script>
+  </body>
+</html>

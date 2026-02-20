@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="teach.css" />
+    <link rel="stylesheet" href="admin.css" />
+
+    <link href="https://fonts.googleapis.com" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      .create-btn {
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        background: #f3f4f6;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 25px;
+        border-bottom: 1px solid #e5e7eb;
+        margin-bottom: 20px;
+      }
+
+      .tab-link {
+        background: none;
+        border: none;
+        padding: 10px 0;
+        cursor: pointer;
+        color: #6b7280;
+        font-weight: 500;
+        border-bottom: 2px solid transparent;
+      }
+
+      .tab-link.active {
+        color: #1e3a8a;
+        border-bottom: 2px solid #1e3a8a;
+      }
+
+      .table-container {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th {
+        background-color: #f8fafc;
+        padding: 15px 20px;
+        color: #475569;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      td {
+        padding: 20px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 0.9rem;
+        color: #1f2937;
+      }
+
+      /* Light blue color for numbers to match image */
+      .blue-text {
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <b class="logo-txt">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+
+      <nav>
+        <a href="admin.html">Dasboard</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="student.html">Students</a>
+        <a href="attendance.html">Attendence</a>
+        <a href="ex-res.html">Exam & Result</a>
+        <a href="fees.html">Fees</a>
+        <a href="setting.html">Settings</a>
+      </nav>
+      <a href="login.html">
+        <button class="login-btn">Login</button>
+      </a>
+    </header>
+    <div class="exams-container">
+      <div class="headers">
+        <h1>Exams & Results</h1>
+        <button class="create-btn">Create Exam</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-link" onclick="openTab(event, 'Upcoming')">
+          Upcoming Exams
+        </button>
+        <button class="tab-link" onclick="openTab(event, 'Past')">
+          Past Exams
+        </button>
+        <button class="tab-link active" onclick="openTab(event, 'Results')">
+          Results
+        </button>
+      </div>
+
+      <h2 id="tabTitle">Results</h2>
+
+      <div class="table-container">
+        <table id="examTable">
+          <thead>
+            <tr id="tableHeader">
+              <!-- Dynamic Headers -->
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Dynamic Rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <div class="navs">
+        <p>About us</p>
+        <p>Contact us</p>
+        <p>Privacy Policy</p>
+        <p>Terms Of services</p>
+      </div>
+      <div class="social-icons">
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+      <div class="copy">
+        <p class="copy-tct">&copy;2024 EduLink. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Navigation Logic ---
+        const currentPath = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach((link) => {
+          const linkPath = link.getAttribute("href");
+          if (
+            linkPath === currentPath ||
+            (currentPath === "" && linkPath === "admin.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+      });
+      const examData = {
+        Results: [
+          { subject: "Mathematics", marks: 85, total: 100, grade: "A" },
+          { subject: "Science", marks: 78, total: 100, grade: "B+" },
+          { subject: "English", marks: 92, total: 100, grade: "A+" },
+          { subject: "Social Studies", marks: 88, total: 100, grade: "A" },
+          { subject: "Computer Science", marks: 95, total: 100, grade: "A+" },
+        ],
+        Upcoming: [{ name: "Final Term", class: "10A", date: "2024-06-15" }],
+        Past: [{ name: "Unit Test 1", class: "10A", date: "2024-02-10" }],
+      };
+
+      function openTab(evt, tabName) {
+        // Update Tab UI
+        document
+          .querySelectorAll(".tab-link")
+          .forEach((btn) => btn.classList.remove("active"));
+        evt.currentTarget.classList.add("active");
+        document.getElementById("tabTitle").innerText = tabName;
+
+        const header = document.getElementById("tableHeader");
+        const body = document.getElementById("tableBody");
+
+        // Update Table Content
+        if (tabName === "Results") {
+          header.innerHTML = `<th>Subject</th><th>Marks Obtained</th><th>Total Marks</th><th>Grade</th>`;
+          body.innerHTML = examData.Results.map(
+            (row) => `
+      <tr>
+        <td>${row.subject}</td>
+        <td class="blue-text">${row.marks}</td>
+        <td class="blue-text">${row.total}</td>
+        <td class="blue-text">${row.grade}</td>
+      </tr>
+    `,
+          ).join("");
+        } else {
+          header.innerHTML = `<th>Exam Name</th><th>Class</th><th>Date</th>`;
+          body.innerHTML = examData[tabName]
+            .map(
+              (row) => `
+      <tr>
+        <td>${row.name}</td>
+        <td>${row.class}</td>
+        <td>${row.date}</td>
+      </tr>
+    `,
+            )
+            .join("");
+        }
+      }
+
+      // Set initial state
+      window.onload = () => {
+        document.querySelector(".tab-link.active").click();
+      };
+    </script>
+  </body>
+</html>

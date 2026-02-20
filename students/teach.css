@@ -1,0 +1,107 @@
+.headers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px;
+  margin-bottom: 20px;
+}
+
+.add-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.table-container {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #dce4f0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  margin-bottom: 20%;
+}
+
+th {
+  background-color: #f1f6ff;
+  padding: 15px;
+  color: #5a7b9e;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #dce4f0;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+}
+
+.subject-text {
+  color: #8fa6c1;
+}
+.edit-link {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+.edit-link:hover {
+  text-decoration: underline;
+}
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.modal input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+} /* Status Tag Styling */
+.status-tag {
+  background-color: #f1f3f5;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #495057;
+}
+
+/* Action Links Styling */
+.action-links {
+  color: #3b82f6;
+  font-weight: 500;
+}
+.action-links span {
+  cursor: pointer;
+}
+.action-links span:hover {
+  text-decoration: underline;
+}
+.delete-txt {
+  color: #dc3545 !important;
+}

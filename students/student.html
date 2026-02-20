@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="teach.css" />
+    <link rel="stylesheet" href="admin.css" />
+
+    <link href="https://fonts.googleapis.com" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <b class="logo-txt">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+
+      <nav>
+        <a href="admin.html">Dasboard</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="student.html">Students</a>
+        <a href="attendance.html">Attendence</a>
+        <a href="ex-res.html">Exam & Result</a>
+        <a href="fees.html">Fees</a>
+        <a href="setting.html">Settings</a>
+      </nav>
+      <a href="login.html">
+        <button class="login-btn">Login</button>
+      </a>
+    </header>
+    <div class="container">
+      <div class="headers">
+        <h1>Students</h1>
+        <button class="add-btn" onclick="openModal()">Add New Student</button>
+        <div id="studentModal" class="modal">
+          <div class="modal-content">
+            <h2 id="modalTitle">Add Student</h2>
+            <input type="text" id="stuName" placeholder="Students Name" />
+            <input type="text" id="stuRoll" placeholder="Subject" />
+            <input type="text" id="stuClass" placeholder="Class Assigned" />
+            <input type="text" id="stuSection" placeholder="Section" />
+            <select id="stuStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <div class="modal-actions">
+              <button onclick="closeModal()">Cancel</button>
+              <button id="saveBtn" class="btn-primary">Save Student</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Student name</th>
+              <th>Roll No</th>
+              <th>Class</th>
+              <th>Section</th>
+              <th>Stautus</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <!-- row will addded -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer>
+      <div class="navs">
+        <p>About us</p>
+        <p>Contact us</p>
+        <p>Privacy Policy</p>
+        <p>Terms Of services</p>
+      </div>
+      <div class="social-icons">
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+      <div class="copy">
+        <p class="copy-tct">&copy;2024 EduLink. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Navigation Logic ---
+        const currentPath = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach((link) => {
+          const linkPath = link.getAttribute("href");
+          if (
+            linkPath === currentPath ||
+            (currentPath === "" && linkPath === "admin.html")
+          ) {
+            link.classList.add("active");
+          }
+        });
+
+        // --- Teacher Management Logic ---
+        let students = [
+          {
+            name: "Sophia Clark",
+            roll: "101",
+            class: "10th",
+            section: "A",
+            status: "Active",
+          },
+          {
+            name: "Ethan Walker",
+            roll: "102",
+            class: "10th",
+            section: "B",
+            status: "Active",
+          },
+          {
+            name: "Olivia Reed",
+            roll: "103",
+            class: "10th",
+            section: "A",
+            status: "Inactive",
+          },
+          {
+            name: "Liam Hayes",
+            roll: "104",
+            class: "10th",
+            section: "B",
+            status: "Active",
+          },
+          {
+            name: "Ava Morgan",
+            roll: "105",
+            class: "10th",
+            section: "A",
+            status: "Active",
+          },
+        ];
+
+        let editIndex = null; // Tracks if we are editing or adding
+        const tableBody = document.getElementById("studentTableBody");
+        const modal = document.getElementById("studentModal");
+        const saveBtn = document.getElementById("saveBtn");
+        // Render Table
+        function renderTable() {
+          tableBody.innerHTML = students
+            .map(
+              (s, index) => `
+        <tr>
+     <td>${s.name}</td>
+        <td class="subject-text">${s.roll}</td>
+        <td class="subject-text">${s.class}</td>
+        <td class="subject-text">${s.section}</td>
+        <td><span class="status-tag">${s.status}</span></td>
+        <td class="action-links">
+          <span onclick="viewStudent(${index})">View</span> |
+          <span onclick="openModal(${index})">Edit</span> |
+          <span class="delete-txt" onclick="deleteStudent(${index})">Delete</span>
+        </td>
+      </tr>`,
+            )
+            .join("");
+        }
+        window.openModal = function (index = null) {
+          editIndex = index;
+          saveBtn.style.display = "block";
+          enableInputs(true);
+
+          if (index !== null) {
+            const s = students[index];
+            document.getElementById("modalTitle").innerText = "Edit Student";
+            document.getElementById("stuName").value = s.name;
+            document.getElementById("stuRoll").value = s.roll;
+            document.getElementById("stuClass").value = s.class;
+            document.getElementById("stuSection").value = s.section;
+            document.getElementById("stuStatus").value = s.status;
+          } else {
+            document.getElementById("modalTitle").innerText = "Add New Student";
+            clearInputs();
+          }
+          modal.style.display = "flex";
+        };
+
+        window.viewStudent = function (index) {
+          openModal(index);
+          document.getElementById("modalTitle").innerText = "View Student";
+          saveBtn.style.display = "none"; // Hide save button in view mode
+          enableInputs(false); // Disable typing
+        };
+
+        window.deleteStudent = function (index) {
+          if (
+            confirm(
+              "Are you sure you want to delete " + students[index].name + "?",
+            )
+          ) {
+            students.splice(index, 1);
+            renderTable();
+          }
+        };
+
+        saveBtn.onclick = () => {
+          const data = {
+            name: document.getElementById("stuName").value,
+            roll: document.getElementById("stuRoll").value,
+            class: document.getElementById("stuClass").value,
+            section: document.getElementById("stuSection").value,
+            status: document.getElementById("stuStatus").value,
+          };
+
+          if (editIndex !== null) students[editIndex] = data;
+          else students.push(data);
+
+          closeModal();
+          renderTable();
+        };
+
+        window.closeModal = () => (modal.style.display = "none");
+
+        function clearInputs() {
+          document
+            .querySelectorAll(".modal input")
+            .forEach((i) => (i.value = ""));
+        }
+
+        function enableInputs(status) {
+          document
+            .querySelectorAll(".modal input, .modal select")
+            .forEach((i) => (i.disabled = !status));
+        }
+
+        renderTable();
+      });
+    </script>
+  </body>
+</html>

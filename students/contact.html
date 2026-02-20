@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css" />
+    <link href="https://fonts.googleapis.com" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      /* Container Layout */
+      .contact-container {
+        max-width: 800px;
+        margin: 60px auto;
+        padding: 0 20px;
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+      h3 {
+        margin-bottom: 20px;
+        font-size: 18px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 40px;
+      }
+
+      /* Info Grid */
+      .info-grid {
+        display: flex;
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      .info-item label {
+        display: block;
+        font-weight: bold;
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 5px;
+      }
+
+      /* Form Styles */
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #eee;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      .submit-btn {
+        background-color: #004a99;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <b class="logo-txt">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="abt.html">About Us</a>
+        <a href="feat.html">Features</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <a href="login.html">
+        <button class="login-btn">Login</button>
+      </a>
+    </header>
+    <main class="contact-container">
+      <h1>Contact Us</h1>
+      <p class="subtitle">
+        We're here to help! Reach out to us for any questions, support, or demo
+        requests.
+      </p>
+
+      <section class="info-section">
+        <h3>Contact Information</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Email</label>
+            <p>support@edulink.com</p>
+          </div>
+          <div class="info-item">
+            <label>Phone</label>
+            <p>+1 (555) 123-4567</p>
+          </div>
+          <div class="info-item">
+            <label>Office Hours</label>
+            <p>Mon - Fri, 9 AM - 5 PM (EST)</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Send Us a Message</h3>
+        <form>
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" placeholder="Your Name" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="Your Email" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" placeholder="Your Phone Number" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Your Message"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Submit Enquiry</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <div class="navs">
+        <p>About us</p>
+        <p>Contact us</p>
+        <p>Privacy Policy</p>
+        <p>Terms Of services</p>
+      </div>
+      <div class="social-icons">
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+      <div class="copy">
+        <p class="copy-tct">&copy;2024 EduLink. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

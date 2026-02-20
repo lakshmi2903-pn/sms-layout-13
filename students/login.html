@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="login.css" />
+
+    <link href="https://fonts.googleapis.com" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <b class="logo-txt">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="abt.html">About Us</a>
+        <a href="feat.html">Features</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="login-html">
+        <button class="login-btn">Login</button>
+      </a>
+    </header>
+    <section class="login-page">
+      <div class="logo1">
+        <b class="logo-txt1">
+          <img
+            src="img13/stairs.png"
+            width="20"
+            style="vertical-align: middle"
+          />
+          EduLink
+        </b>
+      </div>
+      <h1 class="title01">Welcome to EduLink</h1>
+      <form class="logini-form">
+        <input type="text" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+
+        <select id="userRole" class="login-select">
+          <option value="" disabled selected>Role</option>
+          <option value="admin.html">Admin</option>
+          <option value="teacher.html">Teacher</option>
+          <option value="student.html">Student</option>
+        </select>
+        <button type="button" id="loginBtn" class="login-btn">Login</button>
+      </form>
+    </section>
+    <footer>
+      <div class="navs">
+        <p>About us</p>
+        <p>Contact us</p>
+        <p>Privacy Policy</p>
+        <p>Terms Of services</p>
+      </div>
+      <div class="social-icons">
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-instagram"></i>
+      </div>
+      <div class="copy">
+        <p class="copy-tct">&copy;2024 EduLink. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      document
+        .getElementById("loginBtn")
+        .addEventListener("click", function () {
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value.trim();
+
+          const selectedPage = document.getElementById("userRole").value;
+
+          if (email === "") {
+            alert("Please enter your email.");
+            return;
+          }
+
+          if (password === "") {
+            alert("Please enter your password.");
+            return;
+          }
+
+          if (!selectedPage) {
+            alert("Please select a role first!");
+            return;
+          }
+          window.location.href = selectedPage;
+        });
+    </script>
+  </body>
+</html>

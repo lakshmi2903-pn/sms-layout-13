@@ -1,0 +1,124 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+nav {
+  display: flex;
+  gap: 3px;
+}
+nav a {
+  padding: 10px;
+}
+a {
+  color: black;
+  text-decoration: none;
+}
+.login-btn {
+  background-color: #195898;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.login-btn:hover {
+  background-color: #0d2338;
+  transform: scale(1.1);
+}
+
+nav a.active {
+  color: #004a99;
+  font-weight: bold;
+  border-bottom: 2px solid #004a99;
+}
+.banner {
+  background:
+    url(img13/Depth\ 6\,\ Frame\ 5.jpg),
+    no-repeat center center/cover;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-size: 100%;
+  text-align: center;
+  color: white;
+  margin: 20px 5%;
+  border-radius: 10px;
+}
+.banner-title,
+.banner-subtxt {
+  margin: 20px;
+}
+.banner-title {
+  width: 600px;
+  font-weight: bolder;
+}
+.title1,
+.para1 {
+  margin: 10px;
+}
+.box-details {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.boxs {
+  background-color: #d4dfeb;
+  width: 200px;
+  min-height: 180px;
+  margin: 10px;
+  font-size: 15px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background-image:
+    linear-gradient(#d4dfeb, #d4dfeb), linear-gradient(to right, blue, black);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.fi,
+.para-head,
+.paras {
+  width: auto;
+  margin: 10px;
+  display: block;
+}
+
+.paras {
+  color: #195898;
+  font-weight: 100;
+  max-width: 100%;
+}
+footer {
+  background-color: #195898;
+  padding: 30px;
+  color: white;
+}
+.navs {
+  display: flex;
+  padding: 20px;
+  justify-content: center;
+  gap: 10px;
+}
+.social-icons {
+  text-align: center;
+}
+.copy {
+  text-align: center;
+  margin: 10px;
+}
